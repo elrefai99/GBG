@@ -2,7 +2,6 @@ package main
 
 import (
 	"encoding/json"
-	"fmt"
 	"io"
 	"log"
 )
@@ -24,9 +23,26 @@ type CurrentStruct struct {
 	Condition ConditionStruct `json:"condition"`
 }
 
+type forecastStruct struct {
+	Forecastday []struct {
+		Date string `json:"date"`
+		Day  struct {
+			MaxtempC  float64         `json:"maxtemp_c"`
+			MintempC  float64         `json:"mintemp_c"`
+			AvgtempC  float64         `json:"avgtemp_c"`
+			Condition ConditionStruct `json:"condition"`
+		} `json:"day"`
+		Astro struct {
+			Sunrise string `json:"sunrise"`
+			Sunset  string `json:"sunset"`
+		} `json:"astro"`
+	} `json:"forecastday"`
+}
+
 type Weather struct {
 	Location LocationStruct `json:"location"`
 	Current  CurrentStruct  `json:"current"`
+	Forecast forecastStruct `json:"forecast"`
 }
 
 func main() {
@@ -52,6 +68,6 @@ func main() {
 		log.Fatal(err)
 		return
 	}
-
-	fmt.Println(item)
+	PrintResponse(item)
+	// fmt.Println(item)
 }
