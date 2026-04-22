@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"io"
 	"log"
 	"net/http"
@@ -14,10 +15,9 @@ func GetWeather() (io.ReadCloser, error) {
 		return nil, err
 	}
 
-	defer res.Body.Close()
 	if res.StatusCode != 200 {
-		log.Fatalf("status code: %d", res.StatusCode)
-		return nil, err
+		res.Body.Close()
+		return nil, fmt.Errorf("unexpected status code: %d", res.StatusCode)
 	}
 	return res.Body, nil
 }
